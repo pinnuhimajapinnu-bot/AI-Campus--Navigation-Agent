@@ -1,0 +1,9 @@
+{
+  "CB": {"AB1": 5, "AB2": 2, "LH": 7, "MH": 3, "FoodStreet": 2, "RockPlaza": 3},
+  "AB1": {"CB": 5, "AB2": 5, "FoodStreet": 10, "RockPlaza": 7, "LH": 9, "MH": 5},
+  "AB2": {"CB": 2, "AB1": 5, "FoodStreet": 4, "RockPlaza": 2, "MH": 3, "LH": 6},
+  "FoodStreet": {"CB": 2, "AB1": 10, "AB2": 4, "RockPlaza": 3, "MH": 4, "LH": 6},
+  "RockPlaza": {"CB": 3, "AB1": 7, "AB2": 2, "FoodStreet": 3, "MH": 10, "LH": 5},
+  "LH": {"CB": 7, "AB1": 9, "AB2": 6, "FoodStreet": 6, "RockPlaza": 5},
+  "MH": {"CB": 3, "AB1": 5, "AB2": 3, "FoodStreet": 4, "RockPlaza": 10}
+}

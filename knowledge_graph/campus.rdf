@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:campus="http://vitap.ac.in/campus#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+  <!-- ===== ONTOLOGY DECLARATION ===== -->
+  <owl:Ontology rdf:about="http://vitap.ac.in/campus#">
+    <rdfs:label>VIT-AP Campus Navigation Ontology</rdfs:label>
+    <rdfs:comment>Knowledge graph for intelligent campus navigation at VIT-AP University</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- ===== CLASSES ===== -->
+  <owl:Class rdf:about="campus:Location">
+    <rdfs:label>Location</rdfs:label>
+    <rdfs:comment>A physical location on campus</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="campus:AcademicBlock">
+    <rdfs:subClassOf rdf:resource="campus:Location"/>
+    <rdfs:label>Academic Block</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="campus:HostelBlock">
+    <rdfs:subClassOf rdf:resource="campus:Location"/>
+    <rdfs:label>Hostel Block</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="campus:DiningArea">
+    <rdfs:subClassOf rdf:resource="campus:Location"/>
+    <rdfs:label>Dining Area</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="campus:RecreationArea">
+    <rdfs:subClassOf rdf:resource="campus:Location"/>
+    <rdfs:label>Recreation Area</rdfs:label>
+  </owl:Class>
+
+  <owl:Class rdf:about="campus:Path">
+    <rdfs:label>Path</rdfs:label>
+    <rdfs:comment>A walkable path connecting two locations</rdfs:comment>
+  </owl:Class>
+
+  <!-- ===== PROPERTIES ===== -->
+  <owl:ObjectProperty rdf:about="campus:connectedTo">
+    <rdfs:domain rdf:resource="campus:Location"/>
+    <rdfs:range rdf:resource="campus:Location"/>
+    <rdfs:label>connected to</rdfs:label>
+  </owl:ObjectProperty>
+
+  <owl:DatatypeProperty rdf:about="campus:distance">
+    <rdfs:domain rdf:resource="campus:Path"/>
+    <rdfs:range rdf:resource="xsd:integer"/>
+    <rdfs:label>distance (weight)</rdfs:label>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="campus:fullName">
+    <rdfs:domain rdf:resource="campus:Location"/>
+    <rdfs:range rdf:resource="xsd:string"/>
+    <rdfs:label>full name</rdfs:label>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="campus:openingHours">
+    <rdfs:domain rdf:resource="campus:Location"/>
+    <rdfs:range rdf:resource="xsd:string"/>
+    <rdfs:label>opening hours</rdfs:label>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="campus:description">
+    <rdfs:domain rdf:resource="campus:Location"/>
+    <rdfs:range rdf:resource="xsd:string"/>
+    <rdfs:label>description</rdfs:label>
+  </owl:DatatypeProperty>
+
+  <!-- ===== LOCATION INDIVIDUALS ===== -->
+
+  <!-- CB - Class Block -->
+  <campus:AcademicBlock rdf:about="campus:CB">
+    <campus:fullName>Class Block</campus:fullName>
+    <campus:description>Main academic building with classrooms and labs</campus:description>
+    <campus:openingHours>8am - 8pm</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:LH"/>
+    <campus:connectedTo rdf:resource="campus:MH"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+  </campus:AcademicBlock>
+
+  <!-- AB1 - Academic Block 1 -->
+  <campus:AcademicBlock rdf:about="campus:AB1">
+    <campus:fullName>Academic Block 1</campus:fullName>
+    <campus:description>Houses CSE, IT and ECE departments</campus:description>
+    <campus:openingHours>8am - 8pm</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+    <campus:connectedTo rdf:resource="campus:LH"/>
+    <campus:connectedTo rdf:resource="campus:MH"/>
+  </campus:AcademicBlock>
+
+  <!-- AB2 - Academic Block 2 -->
+  <campus:AcademicBlock rdf:about="campus:AB2">
+    <campus:fullName>Academic Block 2</campus:fullName>
+    <campus:description>Houses Mechanical, Civil and Chemical departments</campus:description>
+    <campus:openingHours>8am - 8pm</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+    <campus:connectedTo rdf:resource="campus:MH"/>
+    <campus:connectedTo rdf:resource="campus:LH"/>
+  </campus:AcademicBlock>
+
+  <!-- LH - Lecture Hall -->
+  <campus:AcademicBlock rdf:about="campus:LH">
+    <campus:fullName>Ladies Hostel</campus:fullName>
+    <campus:description>Residential block for female students</campus:description>
+    <campus:openingHours>24 hours</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+  </campus:AcademicBlock>
+
+  <!-- MH - Men's Hostel -->
+  <campus:HostelBlock rdf:about="campus:MH">
+    <campus:fullName>Men's Hostel</campus:fullName>
+    <campus:description>Residential block for male students</campus:description>
+    <campus:openingHours>24 hours</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+  </campus:HostelBlock>
+
+  <!-- FoodStreet -->
+  <campus:DiningArea rdf:about="campus:FoodStreet">
+    <campus:fullName>Food Street</campus:fullName>
+    <campus:description>Central dining area with multiple food stalls and restaurants</campus:description>
+    <campus:openingHours>7am - 10pm</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:RockPlaza"/>
+    <campus:connectedTo rdf:resource="campus:MH"/>
+    <campus:connectedTo rdf:resource="campus:LH"/>
+  </campus:DiningArea>
+
+  <!-- RockPlaza -->
+  <campus:RecreationArea rdf:about="campus:RockPlaza">
+    <campus:fullName>Rock Plaza</campus:fullName>
+    <campus:description>Central recreation and hangout area with cafe</campus:description>
+    <campus:openingHours>9am - 10pm</campus:openingHours>
+    <campus:connectedTo rdf:resource="campus:CB"/>
+    <campus:connectedTo rdf:resource="campus:AB1"/>
+    <campus:connectedTo rdf:resource="campus:AB2"/>
+    <campus:connectedTo rdf:resource="campus:FoodStreet"/>
+    <campus:connectedTo rdf:resource="campus:MH"/>
+    <campus:connectedTo rdf:resource="campus:LH"/>
+  </campus:RecreationArea>
+
+  <!-- ===== PATH INDIVIDUALS (with weights) ===== -->
+
+  <campus:Path rdf:about="campus:Path_CB_AB1">
+    <campus:distance rdf:datatype="xsd:integer">5</campus:distance>
+    <rdfs:label>CB to AB1</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_CB_AB2">
+    <campus:distance rdf:datatype="xsd:integer">2</campus:distance>
+    <rdfs:label>CB to AB2</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_CB_LH">
+    <campus:distance rdf:datatype="xsd:integer">7</campus:distance>
+    <rdfs:label>CB to LH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_CB_MH">
+    <campus:distance rdf:datatype="xsd:integer">3</campus:distance>
+    <rdfs:label>CB to MH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_CB_FoodStreet">
+    <campus:distance rdf:datatype="xsd:integer">2</campus:distance>
+    <rdfs:label>CB to FoodStreet</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_CB_RockPlaza">
+    <campus:distance rdf:datatype="xsd:integer">3</campus:distance>
+    <rdfs:label>CB to RockPlaza</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB1_AB2">
+    <campus:distance rdf:datatype="xsd:integer">5</campus:distance>
+    <rdfs:label>AB1 to AB2</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB1_FoodStreet">
+    <campus:distance rdf:datatype="xsd:integer">10</campus:distance>
+    <rdfs:label>AB1 to FoodStreet</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB1_RockPlaza">
+    <campus:distance rdf:datatype="xsd:integer">7</campus:distance>
+    <rdfs:label>AB1 to RockPlaza</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB1_LH">
+    <campus:distance rdf:datatype="xsd:integer">9</campus:distance>
+    <rdfs:label>AB1 to LH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB1_MH">
+    <campus:distance rdf:datatype="xsd:integer">5</campus:distance>
+    <rdfs:label>AB1 to MH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB2_FoodStreet">
+    <campus:distance rdf:datatype="xsd:integer">4</campus:distance>
+    <rdfs:label>AB2 to FoodStreet</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB2_RockPlaza">
+    <campus:distance rdf:datatype="xsd:integer">2</campus:distance>
+    <rdfs:label>AB2 to RockPlaza</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB2_MH">
+    <campus:distance rdf:datatype="xsd:integer">3</campus:distance>
+    <rdfs:label>AB2 to MH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_AB2_LH">
+    <campus:distance rdf:datatype="xsd:integer">6</campus:distance>
+    <rdfs:label>AB2 to LH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_FoodStreet_RockPlaza">
+    <campus:distance rdf:datatype="xsd:integer">3</campus:distance>
+    <rdfs:label>FoodStreet to RockPlaza</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_FoodStreet_MH">
+    <campus:distance rdf:datatype="xsd:integer">4</campus:distance>
+    <rdfs:label>FoodStreet to MH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_FoodStreet_LH">
+    <campus:distance rdf:datatype="xsd:integer">6</campus:distance>
+    <rdfs:label>FoodStreet to LH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_RockPlaza_MH">
+    <campus:distance rdf:datatype="xsd:integer">10</campus:distance>
+    <rdfs:label>RockPlaza to MH</rdfs:label>
+  </campus:Path>
+
+  <campus:Path rdf:about="campus:Path_RockPlaza_LH">
+    <campus:distance rdf:datatype="xsd:integer">5</campus:distance>
+    <rdfs:label>RockPlaza to LH</rdfs:label>
+  </campus:Path>
+
+</rdf:RDF>
